@@ -6,6 +6,8 @@ Veille publicitaire locale et gratuite pour designers d'ads : chercher les pubs 
 
 👉 **[Voir la démo en ligne](https://moodads-demo.netlify.app/)** : l'interface complète avec de vraies pubs (Typology, Sephora…), en lecture seule.
 
+🎬 **[Voir la vidéo de présentation (1 min)](docs/moodads-demo.mp4)** : comment chercher sur Meta, TikTok, Pinterest et Google, et les limites de chaque plateforme.
+
 [![Aperçu de Moodads : l'Explorer Meta avec des pubs Typology](docs/apercu.png)](https://moodads-demo.netlify.app/)
 
 ## Installation
@@ -33,7 +35,8 @@ app/make_icon.py      génère l'icône de l'app
 web/                  interface (HTML, CSS, JavaScript sans framework)
 demo/                 démo en ligne prête à publier (site statique, lecture seule)
 tools/                fabrication de la démo (build_demo.py, demo.js)
-docs/                 capture d'écran du README
+docs/                 capture d'écran et vidéo de présentation
+tools/video/          fabrication de la vidéo (captures, voix ElevenLabs, montage FFmpeg)
 Lancer Moodads.bat    lanceur Windows
 ```
 

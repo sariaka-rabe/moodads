@@ -51,9 +51,20 @@ def voices():
     return out
 
 
-def synth(text, voice_id, out_path, previous=None, following=None):
-    body = {"text": text, "model_id": MODEL, "language_code": "fr",
-            "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True}}
+def synth_timed(text, voice_id, out_path, model="eleven_v3", stability=0.5):
+    """Une seule prise, avec l'instant de chaque caractère (pour caler les images sur la voix)."""
+    import base64
+    body = {"text": text, "model_id": model, "language_code": "fr",
+            "voice_settings": {"stability": stability, "similarity_boost": 0.75}}
+    data = json.loads(request(f"/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128", body))
+    with open(out_path, "wb") as f:
+        f.write(base64.b64decode(data["audio_base64"]))
+    return data.get("alignment") or data.get("normalized_alignment")
+
+
+def synth(text, voice_id, out_path, previous=None, following=None, model=None, settings=None):
+    body = {"text": text, "model_id": model or MODEL, "language_code": "fr",
+            "voice_settings": settings or {"stability": 0.5, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True}}
     if previous:
         body["previous_text"] = previous
     if following:

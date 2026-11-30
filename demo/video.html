@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moodads · Vidéo de présentation</title>
+  <meta name="description" content="Moodads en 1 minute : comment chercher des pubs sur Meta, TikTok, Pinterest et Google.">
+  <meta property="og:title" content="Moodads · Vidéo de présentation">
+  <meta property="og:description" content="Moodads en 1 minute : comment chercher des pubs sur Meta, TikTok, Pinterest et Google.">
+  <meta property="og:image" content="https://moodads-demo.netlify.app/video-poster.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c8f99'/%3E%3Crect x='7' y='7' width='8' height='12' rx='2' fill='white'/%3E%3Crect x='17' y='7' width='8' height='7' rx='2' fill='%23f2ca50'/%3E%3Crect x='17' y='16' width='8' height='9' rx='2' fill='white'/%3E%3Crect x='7' y='21' width='8' height='4' rx='2' fill='white'/%3E%3C/svg%3E">
+  <style>
+    :root { --frame: #1c8f99; --ink: #1f3a3d; --orange: #f2762e; --yellow: #f2ca50; --cream: #fdf6ea }
+    * { box-sizing: border-box; margin: 0 }
+    body { min-height: 100vh; background: var(--frame); color: #fff; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      padding: 32px max(16px, env(safe-area-inset-right)) 32px max(16px, env(safe-area-inset-left)) }
+    .head { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700 }
+    .mark { width: 40px; height: 40px; border-radius: 11px; background: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 7px }
+    .mark i { background: var(--frame); border-radius: 2px } .mark i:nth-child(2) { background: var(--yellow) }
+    p { opacity: .92; text-align: center; max-width: 60ch; line-height: 1.45 }
+    video { width: min(1100px, 100%); aspect-ratio: 16 / 9; border-radius: 18px; background: #0f2b2e;
+      box-shadow: 0 0 0 6px rgba(255,255,255,.2), 0 30px 60px -25px rgba(0,0,0,.5) }
+    .links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center }
+    a { color: var(--ink); background: #fff; text-decoration: none; font-weight: 700; padding: 11px 20px; border-radius: 999px }
+    a.main { background: var(--orange); color: #fff }
+    a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px }
+  </style>
+</head>
+<body>
+  <div class="head"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Moodads en 1 minute</div>
+  <p>Comment chercher des pubs sur Meta, TikTok, Pinterest et Google, et ce que chaque plateforme permet de voir.</p>
+  <video src="moodads-demo.mp4" poster="video-poster.jpg" controls playsinline preload="metadata"></video>
+  <div class="links">
+    <a class="main" href="/">Ouvrir la démo</a>
+    <a href="https://github.com/sariaka-rabe/moodads" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+  </div>
+</body>
+</html>

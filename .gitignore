@@ -22,3 +22,6 @@ demo/media/
 
 # Copie de l'icône utilisée seulement par le raccourci du Bureau
 moodads-1c8f99.ico
+
+# Copie de la vidéo pour Netlify (l'original est dans docs/)
+demo/*.mp4

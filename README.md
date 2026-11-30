@@ -25,7 +25,22 @@ app/main.py           serveur local et API (Python, bibliothèque standard)
 app/collectors/       lecture des sources : Meta, Google, TikTok, Pinterest, YouTube, liens
 app/make_icon.py      génère l'icône de l'app
 web/                  interface (HTML, CSS, JavaScript sans framework)
+demo/                 démo en ligne prête à publier (site statique, lecture seule)
+tools/                fabrication de la démo (build_demo.py, demo.js)
 Lancer Moodads.bat    lanceur Windows
+```
+
+## Démo en ligne
+
+Le dossier `demo/` est un site statique : l'interface complète avec un échantillon de vraies pubs figées (Typology, Sephora…), sans serveur ni recherche en direct. Les modifications y sont désactivées.
+
+**Publier sur Netlify (gratuit)** : sur [app.netlify.com](https://app.netlify.com), « Add new site » → « Import an existing project » → GitHub → ce dépôt, avec **Base directory** `demo` et sans commande de build. Ou glisse simplement le dossier `demo/` sur [app.netlify.com/drop](https://app.netlify.com/drop).
+
+**Mettre à jour l'échantillon** : lance une instance séparée (elle ne touche pas à ta bibliothèque), puis le script :
+
+```powershell
+$env:MOODADS_DATA = "build\demo-data"; py -3 app\main.py --port 8020 --no-browser --no-autocheck
+py -3 tools\build_demo.py
 ```
 
 ## Les écrans

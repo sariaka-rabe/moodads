@@ -12,3 +12,6 @@ desktop.ini
 
 # Outils locaux
 .claude/
+
+# Données de fabrication de la démo (la démo publiée est dans demo/)
+build/

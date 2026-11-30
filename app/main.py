@@ -38,7 +38,8 @@ except Exception:
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
-DATA = ROOT / "data"
+# Dossier de données : data/ par défaut, ou MOODADS_DATA (sert à fabriquer la démo sans toucher à la vraie bibliothèque).
+DATA = Path(os.environ["MOODADS_DATA"]).resolve() if os.environ.get("MOODADS_DATA") else ROOT / "data"
 MEDIA = DATA / "media"
 BROWSER_PROFILES = DATA / "browser"
 IMG_CACHE = DATA / "cache" / "img"

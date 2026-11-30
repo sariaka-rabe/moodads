@@ -249,7 +249,7 @@ def card_html(kind):
                  '<div class="chips"><span>Meta</span><span>TikTok</span><span>Pinterest</span><span>Google</span><span>YouTube</span></div>')
     else:
         inner = (f'{mark}<h1>Essaie la démo</h1><div class="url">moodads-demo.netlify.app</div>'
-                 f'<p>{e("Gratuit, local, sans compte publicitaire. Créé par sariaka-rabe.")}</p>')
+                 f'<p>{e("Toutes tes sources d'inspiration pub, au même endroit. Créé par sariaka-rabe.")}</p>')
     return f'<div class="card">{inner}</div>'
 
 

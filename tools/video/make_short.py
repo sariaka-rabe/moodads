@@ -39,6 +39,11 @@ STEPS = [
      "Sur TikTok, suis des comptes : leurs dernières vidéos forment ton moodboard."),
     ("tiktok-fiche", 0, "Les stats de chaque vidéo", "Vues, j'aime, commentaires, partages", None,
      "Clique sur une vidéo pour voir ses vues, ses likes et ses partages."),
+    ("pinterest", 1, "Pinterest : suis des comptes ou des tableaux", "Leurs nouvelles épingles arrivent dans ton moodboard", None,
+     "Sur Pinterest, suis des comptes ou des tableaux : leurs nouvelles épingles arrivent dans ton moodboard."),
+    ("pinterest", 0, "Cherche par mot-clé", "Mode connecté (optionnel) : tu te connectes toi-même à Pinterest",
+     "Sans connexion, le mot-clé cherche dans tes comptes suivis",
+     "Pour chercher sur tout Pinterest par mot-clé, active le mode connecté. Tu te connectes toi-même, en toute sécurité."),
     ("google", 0, "Google : tape le site de la marque", "Toutes ses pubs : texte, image, YouTube", None,
      "Pour Google, tape simplement le site de la marque."),
     ("google-fiche", 0, "Dates et audience", "Période de diffusion, format, thème",
@@ -48,7 +53,7 @@ STEPS = [
      "Ensuite, range tes trouvailles dans des dossiers, ou colle un lien avec Contrôle V."),
     ("tendances", 1, "Ce qui marche vraiment", "Annonceurs et boutons d'action des pubs performantes", None,
      "Et dans Tendances, découvre ce qui marche vraiment."),
-    (None, "outro", None, None, None, "Essaie la démo gratuite : le lien est juste ici."),
+    (None, "outro", None, None, None, "Le lien de la démo est juste ici. À toi de jouer !"),
 ]
 
 

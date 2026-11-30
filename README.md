@@ -1,6 +1,14 @@
 # Moodads
 
-Ta veille pub locale et gratuite : chercher les pubs qui marchent, les enregistrer, les classer et voir les tendances.
+Veille publicitaire locale et gratuite pour designers d'ads : chercher les pubs qui marchent sur Meta, Google, TikTok, Pinterest et YouTube, les enregistrer, les classer en dossiers et suivre les tendances.
+
+**Créé par [sariaka-rabe](https://github.com/sariaka-rabe).**
+
+## Installation
+
+1. Installe [Python 3](https://www.python.org/downloads/) (cocher « Add Python to PATH ») et Microsoft Edge ou Google Chrome.
+2. Télécharge ce dépôt (bouton **Code** → **Download ZIP**, ou `git clone`).
+3. Aucune autre dépendance : Moodads n'utilise que la bibliothèque standard de Python.
 
 ## Lancer l'app
 
@@ -8,7 +16,17 @@ Ta veille pub locale et gratuite : chercher les pubs qui marchent, les enregistr
 2. Une fenêtre noire s'ouvre, puis l'app s'affiche dans ton navigateur (http://localhost:8000).
 3. Garde la fenêtre noire ouverte tant que tu utilises l'app. Ferme-la pour arrêter Moodads.
 
-Il faut Python (déjà installé sur ce PC) et Microsoft Edge ou Google Chrome. Rien d'autre à installer.
+Tes données (bibliothèque, visuels, réglages) sont créées dans le dossier `data/` au premier lancement. Ce dossier reste sur ton ordinateur et n'est jamais envoyé sur GitHub.
+
+## Structure
+
+```
+app/main.py           serveur local et API (Python, bibliothèque standard)
+app/collectors/       lecture des sources : Meta, Google, TikTok, Pinterest, YouTube, liens
+app/make_icon.py      génère l'icône de l'app
+web/                  interface (HTML, CSS, JavaScript sans framework)
+Lancer Moodads.bat    lanceur Windows
+```
 
 ## Les écrans
 
@@ -22,7 +40,7 @@ Il faut Python (déjà installé sur ce PC) et Microsoft Edge ou Google Chrome. 
 - **Bibliothèque** : tes pubs, filtres, tags, notes, et des **dossiers** par client, projet ou thème (export PDF d'un dossier en planche d'inspiration).
   - **Bouton +** (au survol de chaque visuel, partout dans l'app) : choisis le dossier où enregistrer la pub, ou crée-en un. Dans la bibliothèque, le + sert à déplacer la pub vers un autre dossier. Le cœur, lui, enregistre directement dans « Non classées ».
   - **Dossiers** (colonne de gauche) : crée des dossiers et sous-dossiers, puis glisse les pubs dessus. Pour en ranger plusieurs, coche-les (case en bas à gauche de chaque pub, ou Ctrl + clic) puis « Déplacer vers ». Une pub est dans un seul dossier. « Exporter en PDF » (en haut d'un dossier ouvert ou dans son menu ⋯) crée une planche à envoyer. Supprimer un dossier ne supprime aucune pub : son contenu remonte d'un niveau. (Les anciennes « collections » ont été converties en dossiers du même nom.)
-- **Tendances** : formats, annonceurs et boutons d'action des pubs performantes observées, et ce qui revient dans ta bibliothèque (30 jours).
+- **Tendances** : formats, annonceurs, boutons d'action, angles et accroches des pubs performantes observées, et ce qui revient dans ta bibliothèque (30 jours).
 - **Paramètres** : thème, pays par défaut, seuils « Performante », tags, clés optionnelles, dossier de sauvegarde.
 
 ## Ajouter des pubs juste avec leurs liens
@@ -53,3 +71,7 @@ Tout est dans le dossier `data/` (base `moodads.db` et fichiers dans `media/`). 
 - Environ 30 pubs Meta par recherche et par pays.
 - Pinterest ne publie pas de tendances pour la Suisse ; TikTok non plus.
 - Les tendances portent sur les pubs que tu as explorées ou suivies, pas sur tout le marché.
+
+## Auteur
+
+Moodads est un projet de [sariaka-rabe](https://github.com/sariaka-rabe). © 2026 sariaka-rabe. Tous droits réservés.

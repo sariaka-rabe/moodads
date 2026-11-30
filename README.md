@@ -4,6 +4,8 @@ Veille publicitaire locale et gratuite pour designers d'ads : chercher les pubs 
 
 **Créé par [sariaka-rabe](https://github.com/sariaka-rabe).**
 
+👉 **[Voir la démo en ligne](https://claude.ai/artifact/FFgnCSqTDC1e8upXLzmzVo)** : l'interface complète avec de vraies pubs (Typology, Sephora…), en lecture seule.
+
 ## Installation
 
 1. Installe [Python 3](https://www.python.org/downloads/) (cocher « Add Python to PATH ») et Microsoft Edge ou Google Chrome.
@@ -31,6 +33,8 @@ Lancer Moodads.bat    lanceur Windows
 ```
 
 ## Démo en ligne
+
+**Démo publiée : [claude.ai/artifact/FFgnCSqTDC1e8upXLzmzVo](https://claude.ai/artifact/FFgnCSqTDC1e8upXLzmzVo)**
 
 Le dossier `demo/` est un site statique : l'interface complète avec un échantillon de vraies pubs figées (Typology, Sephora…), sans serveur ni recherche en direct. Les modifications y sont désactivées.
 

@@ -4,7 +4,8 @@
 (() => {
   const realFetch = window.fetch.bind(window);
   let dataPromise = null;
-  const load = () => (dataPromise ||= realFetch('/api.json', { cache: 'no-cache' }).then(r => r.json()));
+  // Chemin relatif : la démo marche à la racine d'un site (Netlify) comme dans une page claude.ai.
+  const load = () => (dataPromise ||= realFetch('api.json', { cache: 'no-cache' }).then(r => r.json()));
   const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
   const fail = msg => reply({ error: msg }, 400);
   const READ_ONLY = 'Démo : les modifications sont désactivées. Installe Moodads sur ton ordinateur pour enregistrer tes propres pubs.';
@@ -75,9 +76,10 @@
   }
 
   window.fetch = (input, init = {}) => {
-    const url = new URL(typeof input === 'string' ? input : input.url, location.origin);
-    if (url.origin === location.origin && url.pathname.startsWith('/api/')) {
-      return handle(url, (init.method || 'GET').toUpperCase(), init.body);
+    const raw = typeof input === 'string' ? input : input.url;
+    // L'app appelle toujours « /api/… » ; base fictive car l'origine peut être opaque dans une page intégrée.
+    if (raw.startsWith('/api/')) {
+      return handle(new URL(raw, 'https://demo.moodads'), (init.method || 'GET').toUpperCase(), init.body);
     }
     return realFetch(input, init);
   };

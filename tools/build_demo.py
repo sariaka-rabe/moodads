@@ -219,7 +219,7 @@ def localize(data, img_dir):
             ext = {"image/jpeg": ".jpg", "image/webp": ".webp", "image/png": ".png", "image/gif": ".gif"}.get(mime) \
                 or mimetypes.guess_extension(mime) or ".jpg"
             (img_dir / (name + ext)).write_bytes(body)
-            mapping[u] = f"/img/{name}{ext}"
+            mapping[u] = f"img/{name}{ext}"
         except Exception:
             pass
     with ThreadPoolExecutor(8) as pool:
@@ -240,6 +240,30 @@ def localize(data, img_dir):
             for v in o:
                 rewrite(v)
     rewrite(data)
+
+
+def relink(o):
+    """Chemins relatifs (« img/… », « media/… ») pour que la démo marche hors de la racine d'un site."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if isinstance(v, str) and v.startswith(("/img/", "/media/")):
+                o[k] = v[1:]
+            else:
+                relink(v)
+    elif isinstance(o, list):
+        for v in o:
+            relink(v)
+
+
+def write_artifact_page(html):
+    """Version de la page pour claude.ai : sans <html>/<head>/<body> (ajoutés à la publication)."""
+    import re
+    head = re.search(r"<head>(.*?)</head>", html, re.S).group(1)
+    body = re.search(r"<body>(.*?)</body>", html, re.S).group(1)
+    head = "\n".join(l for l in head.splitlines() if "<meta charset" not in l and 'name="viewport"' not in l)
+    dest = ROOT / "build" / "artifact"
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "index.html").write_text(head.strip() + "\n" + body.strip() + "\n", encoding="utf-8")
 
 
 def clean_settings(s):
@@ -265,11 +289,14 @@ def build_site(data_dir):
     if isinstance(SNAP.get("/settings"), dict):
         clean_settings(SNAP["/settings"])
     localize(SNAP, OUT / "img")
+    relink(SNAP)
     (OUT / "api.json").write_text(json.dumps(SNAP, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     html = (OUT / "index.html").read_text(encoding="utf-8")
     stamp = time.strftime("%Y%m%d%H%M")
     html = html.replace('<script src="/app.js', f'<script src="/demo.js?v={stamp}"></script>\n  <script src="/app.js')
+    html = html.replace('href="/styles.css', 'href="styles.css').replace('src="/app.js', 'src="app.js').replace('src="/demo.js', 'src="demo.js')
     (OUT / "index.html").write_text(html, encoding="utf-8")
+    write_artifact_page(html)
     shutil.copy2(ROOT / "tools" / "demo.js", OUT / "demo.js")
     (OUT / "netlify.toml").write_text('[build]\n  publish = "."\n\n[[headers]]\n  for = "/api.json"\n  [headers.values]\n'
                                       '    Cache-Control = "public, max-age=300"\n', encoding="utf-8")

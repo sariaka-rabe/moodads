@@ -15,3 +15,10 @@ desktop.ini
 
 # Données de fabrication de la démo (la démo publiée est dans demo/)
 build/
+
+# Visuels de la démo (recréés par tools/build_demo.py, publiés sur Netlify par glisser-déposer)
+demo/img/
+demo/media/
+
+# Copie de l'icône utilisée seulement par le raccourci du Bureau
+moodads-1c8f99.ico

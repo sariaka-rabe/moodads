@@ -1,0 +1,14 @@
+# Données personnelles : bibliothèque, visuels, réglages (clés API), sessions de navigateur
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# Système
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Outils locaux
+.claude/
